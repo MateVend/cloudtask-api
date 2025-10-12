@@ -10,14 +10,14 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # Set working directory
 WORKDIR /app
 
-# Copy composer files first (for better caching)
-COPY composer.json composer.lock ./
+# Copy the entire application (including artisan)
+COPY . .
 
 # Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
-# Copy the rest of the application
-COPY . .
+# Optimize Laravel for production (optional but recommended)
+RUN php artisan config:cache && php artisan route:cache && php artisan view:cache
 
 # Run migrations and start Laravel server
 CMD php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT}
