@@ -38,7 +38,7 @@ class AuthController extends Controller
         $organization->users()->attach($user->id, ['role' => 'admin']);
         $user->update(['current_organization_id' => $organization->id]);
 
-        Mail::to($user->email)->send(new WelcomeEmail($user));
+//        Mail::to($user->email)->send(new WelcomeEmail($user));
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
